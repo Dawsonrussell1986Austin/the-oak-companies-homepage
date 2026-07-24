@@ -37,10 +37,14 @@ test("server-renders the Oak lending homepage", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Oak \| Commercial Real Estate Lending<\/title>/i);
+  assert.match(
+    html,
+    /<title>The Oak Companies \| Commercial Real Estate Lending<\/title>/i,
+  );
   assert.match(html, /Lending that/);
   assert.match(html, /moves America/);
   assert.match(html, /Commercial Real Estate Lending/i);
+  assert.match(html, /aria-label="The Oak Companies"/);
   assert.doesNotMatch(html, /Oak Homepage Studies|Homepage concept switcher/);
   assert.match(html, /https:\/\/oak\.example\/og\.png/);
   assert.doesNotMatch(html, /\b(?:investing|investment|investor|AUM|returns?)\b/i);

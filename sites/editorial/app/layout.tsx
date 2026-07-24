@@ -12,9 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
     requestHeaders.get("x-forwarded-proto") ??
     (host.includes("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
-  const title = "Oak | A Stronger Future, Grounded Here";
+  const title = "The Oak Companies | A Stronger Future, Grounded Here";
   const description =
-    "Oak provides commercial real estate lending for the places where America lives, works, gathers, and grows.";
+    "The Oak Companies provides commercial real estate lending for the places where America lives, works, gathers, and grows.";
 
   return {
     title,
@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: `${origin}/og.png`,
           width: 1731,
           height: 909,
-          alt: "Oak — Lending that moves America forward.",
+          alt: "The Oak Companies — Lending that moves America forward.",
         },
       ],
     },

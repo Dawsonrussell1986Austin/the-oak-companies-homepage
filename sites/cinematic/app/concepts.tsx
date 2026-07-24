@@ -2,14 +2,26 @@ import Image from "next/image";
 
 function Wordmark({ inverse = false }: { inverse?: boolean }) {
   return (
-    <Image
-      className={`oak-wordmark${inverse ? " oak-wordmark--inverse" : ""}`}
-      src="/assets/oak-wordmark.png"
-      alt="Oak"
-      width={1920}
-      height={932}
-      unoptimized
-    />
+    <span
+      className={`oak-lockup${inverse ? " oak-lockup--inverse" : ""}`}
+      role="img"
+      aria-label="The Oak Companies"
+    >
+      <span className="oak-mark" aria-hidden="true">
+        <Image
+          className={`oak-wordmark${inverse ? " oak-wordmark--inverse" : ""}`}
+          src="/assets/oak-wordmark.png"
+          alt=""
+          width={1920}
+          height={932}
+          unoptimized
+        />
+        <span className="oak-word-the">The</span>
+      </span>
+      <span className="oak-word-companies" aria-hidden="true">
+        Companies
+      </span>
+    </span>
   );
 }
 
@@ -26,7 +38,7 @@ function Header({
 }) {
   return (
     <header className={`oak-header${inverse ? " oak-header--inverse" : ""}`}>
-      <a className="brand-link" href="#top" aria-label="Oak home">
+      <a className="brand-link" href="#top" aria-label="The Oak Companies home">
         <Wordmark inverse={inverse} />
       </a>
       <span className="edition-mark" aria-hidden="true">
@@ -296,7 +308,7 @@ function Footer({ inverse = false }: { inverse?: boolean }) {
         <a href="#oak-purpose">Purpose</a>
         <a href="mailto:ir@oakrepartners.com">Contact</a>
       </div>
-      <span>© {new Date().getFullYear()} Oak</span>
+      <span>© {new Date().getFullYear()} The Oak Companies</span>
     </footer>
   );
 }
