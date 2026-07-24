@@ -7,7 +7,7 @@
   --oak-stone: #d7d2c7;
   --oak-sand: #b4ab99;
   --oak-white: #f9f8f4;
-  --switcher-height: 48px;
+  --switcher-height: 0px;
 }
 
 * {
@@ -1027,7 +1027,7 @@ a {
 
 @media (max-width: 640px) {
   :root {
-    --switcher-height: 54px;
+    --switcher-height: 0px;
   }
 
   .concept-switcher {

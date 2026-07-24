@@ -41,23 +41,26 @@ test("server-renders the Oak lending homepage", async () => {
   assert.match(html, /Lending that/);
   assert.match(html, /moves America/);
   assert.match(html, /Commercial Real Estate Lending/i);
-  assert.match(html, /Oak Homepage Studies/);
+  assert.doesNotMatch(html, /Oak Homepage Studies|Homepage concept switcher/);
   assert.match(html, /https:\/\/oak\.example\/og\.png/);
   assert.doesNotMatch(html, /\b(?:investing|investment|investor|AUM|returns?)\b/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Starter Project/i);
 });
 
-test("keeps all three concepts and removes the disposable starter", async () => {
-  const [page, layout, packageJson] = await Promise.all([
+test("keeps the three source concepts separate from the live homepage", async () => {
+  const [page, concepts, layout, packageJson] = await Promise.all([
     readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/concepts.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
   ]);
 
-  assert.match(page, /function ConceptOne\(\)/);
-  assert.match(page, /function ConceptTwo\(\)/);
-  assert.match(page, /function ConceptThree\(\)/);
-  assert.match(page, /mailto:ir@oakrepartners\.com/);
+  assert.match(page, /return <ConceptOne \/>/);
+  assert.doesNotMatch(page, /ConceptTwo|ConceptThree|Homepage Studies/);
+  assert.match(concepts, /function ConceptOne\(\)/);
+  assert.match(concepts, /function ConceptTwo\(\)/);
+  assert.match(concepts, /function ConceptThree\(\)/);
+  assert.match(concepts, /mailto:ir@oakrepartners\.com/);
   assert.match(layout, /Commercial Real Estate Lending/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);
 
