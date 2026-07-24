@@ -128,6 +128,45 @@ export function ConceptOne() {
                 <span>Multifamily</span>
               </figcaption>
             </figure>
+            <figure className="transaction transaction--wide">
+              <Image
+                src="/assets/transactions-edited/irondequoit-shopping-center.png"
+                alt="Irondequoit Shopping Center and surrounding community at sunrise"
+                width={1994}
+                height={789}
+                unoptimized
+              />
+              <figcaption>
+                <span>Irondequoit Shopping Center</span>
+                <span>Retail</span>
+              </figcaption>
+            </figure>
+            <figure className="transaction">
+              <Image
+                src="/assets/transactions-edited/four-points-ohare-hotel.png"
+                alt="Four Points O'Hare Hotel at sunrise"
+                width={1997}
+                height={788}
+                unoptimized
+              />
+              <figcaption>
+                <span>Four Points O&apos;Hare</span>
+                <span>Hospitality</span>
+              </figcaption>
+            </figure>
+            <figure className="transaction">
+              <Image
+                src="/assets/transactions-edited/valley-forge-apartments.png"
+                alt="Valley Forge Apartments at sunrise"
+                width={1448}
+                height={1086}
+                unoptimized
+              />
+              <figcaption>
+                <span>Valley Forge Apartments</span>
+                <span>Multifamily</span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
