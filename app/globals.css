@@ -923,8 +923,9 @@ a {
 @media (max-width: 900px) {
   .oak-header {
     grid-template-columns: 1fr auto;
-    height: 78px;
-    padding: 0 22px;
+    height: auto;
+    min-height: 84px;
+    padding: max(18px, env(safe-area-inset-top, 0px)) 22px 14px;
   }
 
   .edition-mark {

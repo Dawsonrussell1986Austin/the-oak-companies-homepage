@@ -492,7 +492,9 @@ a {
 @media (max-width: 800px) {
   .site-header {
     grid-template-columns: 1fr auto;
-    height: 78px;
+    height: auto;
+    min-height: 84px;
+    padding: max(18px, env(safe-area-inset-top, 0px)) 22px 14px;
   }
 
   .edition-mark {
