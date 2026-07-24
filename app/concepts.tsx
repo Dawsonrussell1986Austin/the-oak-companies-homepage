@@ -55,8 +55,11 @@ export function ConceptOne() {
       <main>
         <section className="one-hero" aria-labelledby="one-title">
           <h1 id="one-title">
-            <span>Lending that moves America</span>
-            <span>forward.</span>
+            Lending that
+            <br />
+            moves America
+            <br />
+            forward.
           </h1>
           <div className="one-hero-footer">
             <p>
