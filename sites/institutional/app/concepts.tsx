@@ -34,16 +34,20 @@ function Header({
   number,
 }: {
   inverse?: boolean;
-  number: string;
+  number?: string;
 }) {
   return (
     <header className={`oak-header${inverse ? " oak-header--inverse" : ""}`}>
       <a className="brand-link" href="#top" aria-label="The Oak Companies home">
         <Wordmark inverse={inverse} />
       </a>
-      <span className="edition-mark" aria-hidden="true">
-        {number}
-      </span>
+      {number ? (
+        <span className="edition-mark" aria-hidden="true">
+          {number}
+        </span>
+      ) : (
+        <span aria-hidden="true" />
+      )}
       <nav className="oak-nav" aria-label="Primary navigation">
         <a href="#oak-approach">Approach</a>
         <a href="#oak-purpose">Purpose</a>
@@ -58,20 +62,13 @@ function Header({
 export function ConceptOne() {
   return (
     <div className="concept concept-one" id="top">
-      <Header number="01" />
+      <Header />
 
       <main>
         <section className="one-hero" aria-labelledby="one-title">
-          <div className="hero-kicker">
-            <span>Commercial Real Estate Lending</span>
-            <span>United States</span>
-          </div>
           <h1 id="one-title">
-            Lending that
-            <br />
-            moves America
-            <br />
-            forward.
+            <span>Lending that moves America</span>
+            <span>forward.</span>
           </h1>
           <div className="one-hero-footer">
             <p>
@@ -79,7 +76,7 @@ export function ConceptOne() {
               commercial real estate loans with institutional discipline.
             </p>
             <a className="text-link" href="#oak-approach">
-              Our approach <Arrow />
+              Recent Transactions <Arrow />
             </a>
           </div>
         </section>
