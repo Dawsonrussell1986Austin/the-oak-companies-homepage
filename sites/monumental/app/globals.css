@@ -462,6 +462,19 @@ a {
   text-align: right;
 }
 
+.site-footer .footer-disclosure {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 9px;
+  grid-column: 1 / -1;
+  letter-spacing: 0.025em;
+  line-height: 1.65;
+  margin: 12px 0 0;
+  max-width: 1120px;
+  opacity: 0.7;
+  padding-top: 24px;
+  text-transform: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero > *,
   .site-header {
@@ -601,5 +614,11 @@ a {
 
   .site-footer p:nth-of-type(2) {
     text-align: left;
+  }
+
+  .site-footer .footer-disclosure {
+    font-size: 10px;
+    line-height: 1.7;
+    margin-top: 4px;
   }
 }

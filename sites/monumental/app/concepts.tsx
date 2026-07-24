@@ -173,6 +173,15 @@ export function MonumentalConcept() {
         <Wordmark inverse />
         <p>Commercial Real Estate Lending</p>
         <p>© {year} The Oak Companies</p>
+        <p className="footer-disclosure">
+          Our website is for informational purposes only and intended for our
+          non-advisory loan origination and servicing clients only. As such,
+          nothing herein is an offer or solicitation for the purchase or sale
+          of any security. Investors may log into their private investor account
+          using the Login link above. Deal terms subject to change at our
+          discretion. Investments in real estate loans involves substantial
+          risk. Total figures include follow-on funding for loans originated.
+        </p>
       </footer>
     </div>
   );
