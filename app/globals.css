@@ -370,6 +370,7 @@ a {
 }
 
 .one-hero {
+  background: var(--oak-white);
   display: flex;
   flex-direction: column;
   min-height: calc(100svh - var(--switcher-height) - 94px);
