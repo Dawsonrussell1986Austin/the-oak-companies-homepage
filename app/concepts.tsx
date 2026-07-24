@@ -66,7 +66,7 @@ export function ConceptOne() {
               Oak originates, underwrites, and services senior-secured
               commercial real estate loans with institutional discipline.
             </p>
-            <a className="text-link" href="#oak-approach">
+            <a className="text-link" href="#oak-transactions">
               Recent Transactions <Arrow />
             </a>
           </div>
@@ -80,6 +80,54 @@ export function ConceptOne() {
               Oak provides commercial real estate lending for the places where
               people live, work, gather, and grow.
             </p>
+          </div>
+        </section>
+
+        <section className="one-transactions" id="oak-transactions">
+          <div className="transactions-heading">
+            <p className="section-label">Recent transactions</p>
+            <h2>Places built for everyday life.</h2>
+          </div>
+          <div className="transactions-grid">
+            <figure className="transaction transaction--wide">
+              <Image
+                src="/assets/transactions-edited/gateway-shopping-center.png"
+                alt="Gateway Shopping Center at sunset"
+                width={1793}
+                height={877}
+                unoptimized
+              />
+              <figcaption>
+                <span>Gateway Shopping Center</span>
+                <span>Retail</span>
+              </figcaption>
+            </figure>
+            <figure className="transaction">
+              <Image
+                src="/assets/transactions-edited/ciel-cedar-mill.png"
+                alt="Ciel of Cedar Mill Senior Living at sunrise"
+                width={1448}
+                height={1086}
+                unoptimized
+              />
+              <figcaption>
+                <span>Ciel of Cedar Mill</span>
+                <span>Senior living</span>
+              </figcaption>
+            </figure>
+            <figure className="transaction">
+              <Image
+                src="/assets/transactions-edited/the-breakers-apartments.png"
+                alt="The Breakers Apartments pool at sunrise"
+                width={1448}
+                height={1086}
+                unoptimized
+              />
+              <figcaption>
+                <span>The Breakers Apartments</span>
+                <span>Multifamily</span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
