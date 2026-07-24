@@ -73,10 +73,10 @@ export function MonumentalConcept() {
 
         <figure className="hero-image">
           <Image
-            src="/assets/transactions-edited/ciel-cedar-mill.png"
-            alt="Ciel of Cedar Mill Senior Living at sunrise"
-            width={1448}
-            height={1086}
+            src="/assets/oak-architecture-02.jpg"
+            alt="Modern commercial building with a precise geometric façade"
+            width={1367}
+            height={2048}
             priority
             unoptimized
           />
@@ -135,10 +135,10 @@ export function MonumentalConcept() {
         <section className="purpose">
           <div className="purpose-image">
             <Image
-              src="/assets/transactions-edited/the-breakers-apartments.png"
-              alt="The Breakers Apartments pool and residences at sunrise"
-              width={1448}
-              height={1086}
+              src="/assets/oak-community.jpg"
+              alt="Contemporary mixed-use buildings in an American city"
+              width={1367}
+              height={2048}
               unoptimized
             />
           </div>

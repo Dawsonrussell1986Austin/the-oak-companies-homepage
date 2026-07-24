@@ -764,7 +764,7 @@ a {
 .three-image {
   background:
     linear-gradient(rgba(6, 38, 56, 0.05), rgba(6, 38, 56, 0.18)),
-    url("/assets/transactions-edited/the-breakers-apartments.png") center 50% / cover no-repeat;
+    url("/assets/oak-community.jpg") center 43% / cover no-repeat;
   inset: 0;
   position: absolute;
 }
@@ -839,7 +839,7 @@ a {
 .three-grid-image {
   background:
     linear-gradient(rgba(6, 38, 56, 0.08), rgba(6, 38, 56, 0.08)),
-    url("/assets/transactions-edited/valley-forge-apartments.png") center / cover no-repeat;
+    url("/assets/oak-architecture-01.jpg") center / cover no-repeat;
 }
 
 .three-grid article {
