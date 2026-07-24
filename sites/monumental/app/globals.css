@@ -5,6 +5,7 @@
   --oak-ink: #101311;
   --oak-paper: #eeeee9;
   --oak-white: #fafaf7;
+  --oak-eggshell: #f9f8f4;
   --oak-line: rgba(16, 19, 17, 0.24);
 }
 
@@ -37,6 +38,7 @@ a {
 
 .site-header {
   align-items: center;
+  background: var(--oak-eggshell);
   border-bottom: 1px solid var(--oak-line);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -152,6 +154,7 @@ a {
 }
 
 .hero {
+  background: var(--oak-eggshell);
   min-height: 620px;
   padding: clamp(54px, 7vw, 105px) clamp(22px, 3.8vw, 64px) 36px;
 }
