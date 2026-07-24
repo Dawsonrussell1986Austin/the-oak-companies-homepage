@@ -540,7 +540,7 @@ a {
   display: flex;
   justify-content: space-between;
   margin-left: 57%;
-  margin-top: -6vh;
+  margin-top: clamp(28px, 4vh, 56px);
 }
 
 .two-intro p {
