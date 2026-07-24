@@ -29,21 +29,13 @@ function Arrow() {
   return <span aria-hidden="true">↗</span>;
 }
 
-function Header({
-  inverse = false,
-  number,
-}: {
-  inverse?: boolean;
-  number: string;
-}) {
+function Header({ inverse = false }: { inverse?: boolean }) {
   return (
     <header className={`oak-header${inverse ? " oak-header--inverse" : ""}`}>
       <a className="brand-link" href="#top" aria-label="The Oak Companies home">
         <Wordmark inverse={inverse} />
       </a>
-      <span className="edition-mark" aria-hidden="true">
-        {number}
-      </span>
+      <span aria-hidden="true" />
       <nav className="oak-nav" aria-label="Primary navigation">
         <a href="#oak-approach">Approach</a>
         <a href="#oak-purpose">Purpose</a>
@@ -58,13 +50,12 @@ function Header({
 export function ConceptOne() {
   return (
     <div className="concept concept-one" id="top">
-      <Header number="01" />
+      <Header />
 
       <main>
         <section className="one-hero" aria-labelledby="one-title">
           <div className="hero-kicker">
             <span>Commercial Real Estate Lending</span>
-            <span>United States</span>
           </div>
           <h1 id="one-title">
             Lending that
@@ -135,7 +126,7 @@ export function ConceptTwo() {
     <div className="concept concept-two" id="top">
       <section className="two-hero" aria-labelledby="two-title">
         <div className="two-backdrop" aria-hidden="true" />
-        <Header inverse number="02" />
+        <Header inverse />
         <div className="two-hero-content">
           <p className="two-eyebrow">Commercial Real Estate Lending</p>
           <h1 id="two-title">
@@ -219,7 +210,7 @@ export function ConceptTwo() {
 export function ConceptThree() {
   return (
     <div className="concept concept-three" id="top">
-      <Header number="03" />
+      <Header />
 
       <main>
         <section className="three-hero" aria-labelledby="three-title">

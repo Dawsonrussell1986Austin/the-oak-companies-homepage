@@ -39,9 +39,7 @@ export function MonumentalConcept() {
           <Wordmark />
         </a>
 
-        <span className="edition-mark" aria-label="Homepage concept four">
-          04
-        </span>
+        <span aria-hidden="true" />
 
         <nav className="site-nav" aria-label="Primary navigation">
           <a href="#approach">Approach</a>
@@ -54,7 +52,6 @@ export function MonumentalConcept() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-meta">
             <p>Commercial Real Estate Lending</p>
-            <p>United States</p>
           </div>
 
           <h1 id="hero-title">
@@ -126,7 +123,7 @@ export function MonumentalConcept() {
             </div>
             <div>
               <dt>Geography</dt>
-              <dd>Opportunities across the United States</dd>
+              <dd>Opportunities across major markets</dd>
             </div>
             <div>
               <dt>Execution</dt>
