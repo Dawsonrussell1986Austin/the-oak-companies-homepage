@@ -141,11 +141,11 @@ a {
 .oak-header {
   align-items: center;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto 1fr auto;
   height: 94px;
   padding: 0 4vw;
   position: relative;
-  z-index: 5;
+  z-index: 40;
 }
 
 .brand-link {
@@ -217,16 +217,19 @@ a {
   align-items: center;
   display: flex;
   font-size: 11px;
-  gap: clamp(20px, 3vw, 48px);
+  gap: clamp(14px, 1.5vw, 26px);
   justify-content: flex-end;
   letter-spacing: 0.04em;
 }
 
-.oak-nav a {
+.oak-nav > a,
+.nav-dropdown-shell > summary {
   position: relative;
+  white-space: nowrap;
 }
 
-.oak-nav a:not(.nav-contact)::after {
+.oak-nav > a:not(.investor-login)::after,
+.nav-dropdown-shell > summary::after {
   background: currentColor;
   bottom: -5px;
   content: "";
@@ -239,28 +242,108 @@ a {
   width: 100%;
 }
 
-.oak-nav a:hover::after,
-.oak-nav a:focus-visible::after {
+.oak-nav > a:not(.investor-login):hover::after,
+.oak-nav > a:not(.investor-login):focus-visible::after,
+.nav-dropdown-shell > summary:hover::after,
+.nav-dropdown-shell > summary:focus-visible::after,
+.nav-dropdown-shell[open] > summary::after {
   transform: scaleX(1);
   transform-origin: left;
 }
 
-.nav-contact {
+.nav-dropdown-shell {
+  position: relative;
+}
+
+.nav-dropdown-shell > summary {
   align-items: center;
-  border: 1px solid currentColor;
+  cursor: pointer;
   display: flex;
-  gap: 22px;
-  padding: 12px 15px;
+  gap: 7px;
+  list-style: none;
+}
+
+.nav-dropdown-shell > summary::-webkit-details-marker,
+.mobile-navigation > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-chevron {
+  font-size: 9px;
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+
+.nav-dropdown-shell[open] .nav-chevron {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown-panel {
+  background: var(--oak-white);
+  border: 1px solid rgba(6, 38, 56, 0.15);
+  box-shadow: 0 22px 60px rgba(6, 38, 56, 0.16);
+  color: var(--oak-navy);
+  display: grid;
+  gap: 2px;
+  left: -18px;
+  min-width: 230px;
+  padding: 10px;
+  position: absolute;
+  top: calc(100% + 22px);
+  z-index: 60;
+}
+
+.nav-dropdown-panel::before {
+  content: "";
+  height: 24px;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: -24px;
+}
+
+.nav-dropdown-panel a {
+  align-items: center;
+  display: flex;
+  font-size: 10px;
+  justify-content: space-between;
+  letter-spacing: 0.055em;
+  padding: 12px 11px;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.nav-dropdown-panel a:hover,
+.nav-dropdown-panel a:focus-visible {
+  background: rgba(6, 38, 56, 0.07);
+  outline: none;
+}
+
+.investor-login {
+  align-items: center;
+  background: var(--oak-navy);
+  border: 1px solid var(--oak-navy);
+  color: white;
+  display: flex;
+  gap: 16px;
+  padding: 12px 14px;
   transition:
     background 180ms ease,
+    border-color 180ms ease,
     color 180ms ease;
 }
 
-.nav-contact:hover,
-.nav-contact:focus-visible {
-  background: var(--oak-navy);
-  color: white;
+.investor-login:hover,
+.investor-login:focus-visible {
+  background: transparent;
+  color: var(--oak-navy);
   outline: none;
+}
+
+.mobile-navigation {
+  display: none;
+  position: relative;
 }
 
 .oak-header--inverse {
@@ -271,10 +354,24 @@ a {
   top: 0;
 }
 
-.oak-header--inverse .nav-contact:hover,
-.oak-header--inverse .nav-contact:focus-visible {
+.oak-header--inverse .investor-login {
   background: white;
+  border-color: white;
   color: var(--oak-navy);
+}
+
+.oak-header--inverse .investor-login:hover,
+.oak-header--inverse .investor-login:focus-visible {
+  background: transparent;
+  color: white;
+}
+
+.brand-link:focus-visible,
+.oak-nav > a:focus-visible,
+.nav-dropdown-shell > summary:focus-visible,
+.mobile-navigation > summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
 }
 
 .section-label {
@@ -949,8 +1046,89 @@ a {
     display: none;
   }
 
-  .oak-nav a:not(.nav-contact) {
+  .oak-nav {
     display: none;
+  }
+
+  .mobile-navigation {
+    display: block;
+  }
+
+  .mobile-navigation > summary {
+    align-items: center;
+    border: 1px solid currentColor;
+    cursor: pointer;
+    display: flex;
+    font-size: 10px;
+    gap: 18px;
+    letter-spacing: 0.08em;
+    list-style: none;
+    padding: 10px 12px;
+    text-transform: uppercase;
+  }
+
+  .mobile-navigation > summary span {
+    font-size: 15px;
+    line-height: 0.7;
+    transition: transform 180ms ease;
+  }
+
+  .mobile-navigation[open] > summary span {
+    transform: rotate(45deg);
+  }
+
+  .mobile-navigation-panel {
+    background: var(--oak-white);
+    border: 1px solid rgba(6, 38, 56, 0.16);
+    box-shadow: 0 24px 70px rgba(6, 38, 56, 0.2);
+    color: var(--oak-navy);
+    display: grid;
+    gap: 4px;
+    padding: 18px;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    width: min(360px, calc(100vw - 44px));
+    z-index: 80;
+  }
+
+  .mobile-navigation-panel > a,
+  .mobile-navigation-group a {
+    align-items: center;
+    display: flex;
+    font-size: 12px;
+    justify-content: space-between;
+    letter-spacing: 0.035em;
+    padding: 11px 8px;
+  }
+
+  .mobile-navigation-panel a:hover,
+  .mobile-navigation-panel a:focus-visible {
+    background: rgba(6, 38, 56, 0.07);
+    outline: none;
+  }
+
+  .mobile-navigation-group {
+    border-bottom: 1px solid rgba(6, 38, 56, 0.13);
+    display: grid;
+    margin-bottom: 5px;
+    padding-bottom: 9px;
+  }
+
+  .mobile-navigation-group p {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin: 2px 8px 7px;
+    opacity: 0.58;
+    text-transform: uppercase;
+  }
+
+  .mobile-investor-login {
+    background: var(--oak-navy);
+    color: white;
+    margin-top: 8px;
+    padding: 14px 12px !important;
   }
 
   .oak-lockup {
@@ -1108,15 +1286,6 @@ a {
 
   .switcher-options em {
     display: none;
-  }
-
-  .oak-nav {
-    gap: 0;
-  }
-
-  .nav-contact {
-    gap: 13px;
-    padding: 10px 12px;
   }
 
   .one-hero {

@@ -47,7 +47,16 @@ test("server-renders the Oak lending homepage", async () => {
   assert.match(html, /aria-label="The Oak Companies"/);
   assert.doesNotMatch(html, /Oak Homepage Studies|Homepage concept switcher/);
   assert.match(html, /https:\/\/oak\.example\/og\.png/);
-  assert.doesNotMatch(html, /\b(?:investing|investment|investor|AUM|returns?)\b/i);
+  assert.match(html, />Investor Login </);
+  const publicMarketingCopy = html
+    .replace(/<footer[\s\S]*?<\/footer>/i, "")
+    .replace(/<script[\s\S]*?<\/script>/gi, "")
+    .replace(/Investor Login/gi, "")
+    .replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(
+    publicMarketingCopy,
+    /\b(?:investing|investment|investor|AUM|returns?)\b/i,
+  );
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Starter Project/i);
 });
 

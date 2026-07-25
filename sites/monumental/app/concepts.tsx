@@ -29,6 +29,28 @@ function Arrow() {
   return <span aria-hidden="true">↗</span>;
 }
 
+const oakWebsite = "https://www.oakrepartners.com";
+
+function NavDropdown({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <details className="nav-dropdown-shell">
+      <summary>
+        {label}
+        <span className="nav-chevron" aria-hidden="true">
+          ↓
+        </span>
+      </summary>
+      <div className="nav-dropdown-panel">{children}</div>
+    </details>
+  );
+}
+
 export function MonumentalConcept() {
   const year = new Date().getFullYear();
 
@@ -42,10 +64,115 @@ export function MonumentalConcept() {
         <span aria-hidden="true" />
 
         <nav className="site-nav" aria-label="Primary navigation">
-          <a href="#approach">Approach</a>
-          <a href="#profile">Lending profile</a>
-          <a href="#contact">Contact</a>
+          <NavDropdown label="Company">
+            <a href={`${oakWebsite}/about`} target="_blank" rel="noreferrer">
+              About Oak <Arrow />
+            </a>
+            <a
+              href={`${oakWebsite}/leadership`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Leadership <Arrow />
+            </a>
+            <a href="#purpose">Community purpose</a>
+          </NavDropdown>
+          <NavDropdown label="Lending">
+            <a href={`${oakWebsite}/lending`} target="_blank" rel="noreferrer">
+              Lending platform <Arrow />
+            </a>
+            <a
+              href={`${oakWebsite}/lending/bridge`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Bridge lending <Arrow />
+            </a>
+            <a
+              href={`${oakWebsite}/lending/fha-hud`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              FHA / HUD lending <Arrow />
+            </a>
+          </NavDropdown>
+          <a
+            className="nav-link"
+            href={`${oakWebsite}/transactions`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Transactions
+          </a>
+          <a className="nav-link" href="#contact">
+            Contact
+          </a>
+          <a
+            className="investor-login"
+            href={`${oakWebsite}/investor-access`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Investor Login <Arrow />
+          </a>
         </nav>
+        <details className="mobile-navigation">
+          <summary>
+            Menu <span aria-hidden="true">+</span>
+          </summary>
+          <div className="mobile-navigation-panel">
+            <div className="mobile-navigation-group">
+              <p>Company</p>
+              <a href={`${oakWebsite}/about`} target="_blank" rel="noreferrer">
+                About Oak <Arrow />
+              </a>
+              <a
+                href={`${oakWebsite}/leadership`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Leadership <Arrow />
+              </a>
+              <a href="#purpose">Community purpose</a>
+            </div>
+            <div className="mobile-navigation-group">
+              <p>Lending</p>
+              <a href={`${oakWebsite}/lending`} target="_blank" rel="noreferrer">
+                Lending platform <Arrow />
+              </a>
+              <a
+                href={`${oakWebsite}/lending/bridge`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Bridge lending <Arrow />
+              </a>
+              <a
+                href={`${oakWebsite}/lending/fha-hud`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                FHA / HUD lending <Arrow />
+              </a>
+            </div>
+            <a
+              href={`${oakWebsite}/transactions`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Transactions <Arrow />
+            </a>
+            <a href="#contact">Contact</a>
+            <a
+              className="mobile-investor-login"
+              href={`${oakWebsite}/investor-access`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Investor Login <Arrow />
+            </a>
+          </div>
+        </details>
       </header>
 
       <main>
@@ -132,7 +259,7 @@ export function MonumentalConcept() {
           </dl>
         </section>
 
-        <section className="purpose">
+        <section className="purpose" id="purpose">
           <div className="purpose-image">
             <Image
               src="/assets/oak-community.jpg"
