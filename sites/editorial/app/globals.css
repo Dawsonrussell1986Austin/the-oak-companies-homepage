@@ -826,6 +826,10 @@ a {
   color: var(--oak-navy);
 }
 
+.concept-three > .oak-header {
+  background: var(--oak-white);
+}
+
 .three-hero {
   background: var(--oak-white);
   display: grid;
