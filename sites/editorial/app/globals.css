@@ -849,11 +849,15 @@ a {
 }
 
 .three-copy h1 {
-  font-size: clamp(62px, 7.2vw, 112px);
+  font-size: clamp(42px, 3.8vw, 68px);
   font-weight: 500;
-  letter-spacing: -0.07em;
-  line-height: 0.84;
+  letter-spacing: -0.055em;
+  line-height: 0.93;
   margin: auto 0;
+}
+
+.three-title-line {
+  white-space: nowrap;
 }
 
 .three-deck {
@@ -1278,7 +1282,7 @@ a {
   }
 
   .three-copy h1 {
-    font-size: clamp(54px, 9vw, 90px);
+    font-size: clamp(42px, 5.2vw, 58px);
   }
 
   .three-deck,
@@ -1451,8 +1455,12 @@ a {
   }
 
   .three-copy h1 {
-    font-size: clamp(61px, 18vw, 84px);
+    font-size: clamp(46px, 12vw, 58px);
     margin: auto 0;
+  }
+
+  .three-title-line {
+    white-space: normal;
   }
 
   .three-deck {
