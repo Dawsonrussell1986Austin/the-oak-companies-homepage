@@ -946,13 +946,39 @@ a {
 
 .three-grid-image {
   background:
-    linear-gradient(rgba(6, 38, 56, 0.08), rgba(6, 38, 56, 0.08)),
-    url("/assets/oak-architecture-01.jpg") center / cover no-repeat;
+    linear-gradient(90deg, transparent 49.9%, rgba(255, 255, 255, 0.12) 50%, transparent 50.1%),
+    linear-gradient(transparent 49.9%, rgba(255, 255, 255, 0.12) 50%, transparent 50.1%),
+    var(--oak-navy);
+  overflow: hidden;
+  position: relative;
+}
+
+.three-grid-image::before {
+  border: clamp(24px, 3vw, 46px) solid rgba(249, 248, 244, 0.92);
+  border-radius: 50%;
+  content: "";
+  height: clamp(320px, 43vw, 650px);
+  left: 50%;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(320px, 43vw, 650px);
+}
+
+.three-grid-image::after {
+  background: var(--oak-white);
+  border-radius: 50%;
+  bottom: 42px;
+  content: "";
+  height: 9px;
+  left: 42px;
+  position: absolute;
+  width: 9px;
 }
 
 .three-grid article {
   align-items: flex-start;
-  background: var(--oak-sand);
+  background: var(--oak-white);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1445,7 +1471,7 @@ a {
   }
 
   .three-grid-image {
-    min-height: 65svh;
+    min-height: 48svh;
   }
 
   .three-grid article {
