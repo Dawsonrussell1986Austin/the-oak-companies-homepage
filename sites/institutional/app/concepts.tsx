@@ -188,7 +188,7 @@ export function ConceptOne() {
               commercial real estate loans with institutional discipline.
             </p>
             <a className="text-link" href="#oak-approach">
-              Recent Transactions <Arrow />
+              Recent News <Arrow />
             </a>
           </div>
         </section>
