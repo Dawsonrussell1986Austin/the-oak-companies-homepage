@@ -26,7 +26,7 @@ function Wordmark({ inverse = false }: { inverse?: boolean }) {
 }
 
 function Arrow() {
-  return <span aria-hidden="true">↗</span>;
+  return <span className="arrow-glyph" aria-hidden="true">↗︎</span>;
 }
 
 const oakWebsite = "https://www.oakrepartners.com";
@@ -48,6 +48,24 @@ function NavDropdown({
       </button>
       <div className="nav-dropdown-panel">{children}</div>
     </div>
+  );
+}
+
+function MobileNavGroup({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <details className="mobile-navigation-group">
+      <summary>
+        {label}
+        <span aria-hidden="true">+</span>
+      </summary>
+      <div className="mobile-navigation-submenu">{children}</div>
+    </details>
   );
 }
 
@@ -120,8 +138,7 @@ function Header({ inverse = false }: { inverse?: boolean }) {
           Menu <span aria-hidden="true">+</span>
         </summary>
         <div className="mobile-navigation-panel">
-          <div className="mobile-navigation-group">
-            <p>Company</p>
+          <MobileNavGroup label="Company">
             <a href={`${oakWebsite}/about`} target="_blank" rel="noreferrer">
               About Oak <Arrow />
             </a>
@@ -133,9 +150,8 @@ function Header({ inverse = false }: { inverse?: boolean }) {
               Leadership <Arrow />
             </a>
             <a href="#oak-purpose">Community purpose</a>
-          </div>
-          <div className="mobile-navigation-group">
-            <p>Lending</p>
+          </MobileNavGroup>
+          <MobileNavGroup label="Lending">
             <a href={`${oakWebsite}/lending`} target="_blank" rel="noreferrer">
               Lending platform <Arrow />
             </a>
@@ -153,7 +169,7 @@ function Header({ inverse = false }: { inverse?: boolean }) {
             >
               FHA / HUD lending <Arrow />
             </a>
-          </div>
+          </MobileNavGroup>
           <a
             href={`${oakWebsite}/transactions`}
             target="_blank"

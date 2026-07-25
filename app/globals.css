@@ -1093,6 +1093,10 @@ a {
     padding: max(18px, env(safe-area-inset-top, 0px)) 22px 14px;
   }
 
+  .oak-header > span[aria-hidden="true"] {
+    display: none;
+  }
+
   .edition-mark {
     display: none;
   }
@@ -1107,20 +1111,24 @@ a {
 
   .mobile-navigation > summary {
     align-items: center;
-    border: 1px solid currentColor;
+    background: var(--oak-navy);
+    border: 1px solid var(--oak-navy);
+    color: white;
     cursor: pointer;
     display: flex;
     font-size: 10px;
-    gap: 18px;
+    gap: 14px;
+    justify-content: space-between;
     letter-spacing: 0.08em;
     list-style: none;
-    padding: 10px 12px;
+    min-width: 92px;
+    padding: 12px 14px;
     text-transform: uppercase;
   }
 
   .mobile-navigation > summary span {
-    font-size: 15px;
-    line-height: 0.7;
+    font-size: 16px;
+    line-height: 1;
     transition: transform 180ms ease;
   }
 
@@ -1134,23 +1142,24 @@ a {
     box-shadow: 0 24px 70px rgba(6, 38, 56, 0.2);
     color: var(--oak-navy);
     display: grid;
-    gap: 4px;
-    padding: 18px;
+    gap: 0;
+    padding: 10px;
     position: absolute;
     right: 0;
-    top: calc(100% + 12px);
-    width: min(360px, calc(100vw - 44px));
+    top: calc(100% + 10px);
+    width: min(330px, calc(100vw - 32px));
     z-index: 80;
   }
 
   .mobile-navigation-panel > a,
   .mobile-navigation-group a {
     align-items: center;
+    border-bottom: 1px solid rgba(6, 38, 56, 0.1);
     display: flex;
     font-size: 12px;
     justify-content: space-between;
     letter-spacing: 0.035em;
-    padding: 11px 8px;
+    padding: 14px 12px;
   }
 
   .mobile-navigation-panel a:hover,
@@ -1161,25 +1170,58 @@ a {
 
   .mobile-navigation-group {
     border-bottom: 1px solid rgba(6, 38, 56, 0.13);
-    display: grid;
-    margin-bottom: 5px;
-    padding-bottom: 9px;
+    margin: 0;
   }
 
-  .mobile-navigation-group p {
-    font-size: 9px;
+  .mobile-navigation-group > summary {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    font-size: 10px;
     font-weight: 700;
+    justify-content: space-between;
     letter-spacing: 0.14em;
-    margin: 2px 8px 7px;
-    opacity: 0.58;
+    list-style: none;
+    padding: 16px 12px;
     text-transform: uppercase;
+  }
+
+  .mobile-navigation-group > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-navigation-group > summary span {
+    font-size: 15px;
+    font-weight: 400;
+    transition: transform 180ms ease;
+  }
+
+  .mobile-navigation-group[open] > summary span {
+    transform: rotate(45deg);
+  }
+
+  .mobile-navigation-submenu {
+    display: grid;
+    padding: 0 0 5px 8px;
+  }
+
+  .mobile-navigation-submenu a {
+    padding-bottom: 12px;
+    padding-top: 12px;
   }
 
   .mobile-investor-login {
     background: var(--oak-navy);
+    border-bottom: 0 !important;
     color: white;
-    margin-top: 8px;
+    margin-top: 10px;
     padding: 14px 12px !important;
+  }
+
+  .oak-header--inverse .mobile-navigation > summary {
+    background: white;
+    border-color: white;
+    color: var(--oak-navy);
   }
 
   .oak-lockup {
