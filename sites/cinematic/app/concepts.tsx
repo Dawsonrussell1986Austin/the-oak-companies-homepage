@@ -95,6 +95,14 @@ function Header({ inverse = false }: { inverse?: boolean }) {
         >
           Transactions
         </a>
+        <a
+          className="nav-link"
+          href={`${oakWebsite}/news`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          News
+        </a>
         <a className="nav-link" href="#oak-contact">
           Contact
         </a>
@@ -152,6 +160,9 @@ function Header({ inverse = false }: { inverse?: boolean }) {
             rel="noreferrer"
           >
             Transactions <Arrow />
+          </a>
+          <a href={`${oakWebsite}/news`} target="_blank" rel="noreferrer">
+            News <Arrow />
           </a>
           <a href="#oak-contact">Contact</a>
           <a

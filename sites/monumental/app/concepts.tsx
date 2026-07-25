@@ -104,6 +104,14 @@ export function MonumentalConcept() {
           >
             Transactions
           </a>
+          <a
+            className="nav-link"
+            href={`${oakWebsite}/news`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            News
+          </a>
           <a className="nav-link" href="#contact">
             Contact
           </a>
@@ -161,6 +169,9 @@ export function MonumentalConcept() {
               rel="noreferrer"
             >
               Transactions <Arrow />
+            </a>
+            <a href={`${oakWebsite}/news`} target="_blank" rel="noreferrer">
+              News <Arrow />
             </a>
             <a href="#contact">Contact</a>
             <a
