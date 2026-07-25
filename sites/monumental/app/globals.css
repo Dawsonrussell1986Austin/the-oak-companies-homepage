@@ -129,13 +129,13 @@ a {
 }
 
 .site-nav > a,
-.nav-dropdown-shell > summary {
+.nav-dropdown-trigger {
   position: relative;
   white-space: nowrap;
 }
 
 .site-nav > a:not(.investor-login)::after,
-.nav-dropdown-shell > summary::after {
+.nav-dropdown-trigger::after {
   background: currentColor;
   bottom: -6px;
   content: "";
@@ -150,9 +150,10 @@ a {
 
 .site-nav > a:not(.investor-login):hover::after,
 .site-nav > a:not(.investor-login):focus-visible::after,
-.nav-dropdown-shell > summary:hover::after,
-.nav-dropdown-shell > summary:focus-visible::after,
-.nav-dropdown-shell[open] > summary::after {
+.nav-dropdown-trigger:hover::after,
+.nav-dropdown-trigger:focus-visible::after,
+.nav-dropdown-shell:hover > .nav-dropdown-trigger::after,
+.nav-dropdown-shell:focus-within > .nav-dropdown-trigger::after {
   transform: scaleX(1);
   transform-origin: left;
 }
@@ -161,15 +162,19 @@ a {
   position: relative;
 }
 
-.nav-dropdown-shell > summary {
+.nav-dropdown-trigger {
   align-items: center;
+  background: none;
+  border: 0;
+  color: inherit;
   cursor: pointer;
   display: flex;
+  font: inherit;
   gap: 7px;
-  list-style: none;
+  letter-spacing: inherit;
+  padding: 0;
 }
 
-.nav-dropdown-shell > summary::-webkit-details-marker,
 .mobile-navigation > summary::-webkit-details-marker {
   display: none;
 }
@@ -180,7 +185,6 @@ a {
   transition: transform 180ms ease;
 }
 
-.nav-dropdown-shell[open] .nav-chevron,
 .nav-dropdown-shell:hover .nav-chevron,
 .nav-dropdown-shell:focus-within .nav-chevron {
   transform: rotate(180deg);
@@ -202,7 +206,6 @@ a {
   z-index: 60;
 }
 
-.nav-dropdown-shell[open] > .nav-dropdown-panel,
 .nav-dropdown-shell:hover > .nav-dropdown-panel,
 .nav-dropdown-shell:focus-within > .nav-dropdown-panel {
   display: grid;
@@ -262,7 +265,7 @@ a {
 }
 
 .site-nav > a:focus-visible,
-.nav-dropdown-shell > summary:focus-visible,
+.nav-dropdown-trigger:focus-visible,
 .mobile-navigation > summary:focus-visible,
 .brand-link:focus-visible,
 .outline-link:focus-visible,

@@ -39,15 +39,15 @@ function NavDropdown({
   children: React.ReactNode;
 }) {
   return (
-    <details className="nav-dropdown-shell">
-      <summary>
+    <div className="nav-dropdown-shell">
+      <button className="nav-dropdown-trigger" type="button" aria-haspopup="true">
         {label}
         <span className="nav-chevron" aria-hidden="true">
           ↓
         </span>
-      </summary>
+      </button>
       <div className="nav-dropdown-panel">{children}</div>
-    </details>
+    </div>
   );
 }
 
