@@ -284,6 +284,36 @@ export function ConceptTwo() {
           </a>
         </section>
 
+        <section className="two-film" aria-labelledby="two-film-title">
+          <div className="two-film-heading">
+            <p className="section-label">Inside Oak</p>
+            <div>
+              <h2 id="two-film-title">
+                What is commercial real estate lending?
+              </h2>
+              <p>
+                A concise conversation about how thoughtful lending helps real
+                estate—and the communities around it—move forward.
+              </p>
+            </div>
+          </div>
+          <div className="two-film-frame">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster="/assets/oak-cre-lending-poster.jpg"
+              aria-label="What is commercial real estate lending?"
+            >
+              <source
+                src="/assets/oak-cre-lending.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support embedded video.
+            </video>
+          </div>
+        </section>
+
         <section className="two-process" id="oak-purpose">
           <article>
             <span className="process-number">01</span>
