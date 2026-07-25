@@ -823,6 +823,7 @@ a {
 }
 
 .three-hero {
+  background: var(--oak-white);
   display: grid;
   grid-template-columns: 46% 54%;
   min-height: calc(100svh - var(--switcher-height) - 94px);

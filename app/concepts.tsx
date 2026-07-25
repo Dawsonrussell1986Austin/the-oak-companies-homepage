@@ -346,11 +346,11 @@ export function ConceptThree() {
           <div className="three-copy">
             <p className="three-eyebrow">Commercial real estate, thoughtfully financed.</p>
             <h1 id="three-title">
-              A stronger
+              Lending with
               <br />
-              future,
+              a longer
               <br />
-              grounded here.
+              view.
             </h1>
             <p className="three-deck">
               Oak provides senior-secured financing for real estate that
