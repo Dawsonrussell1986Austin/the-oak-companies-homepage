@@ -176,7 +176,9 @@ a {
   transition: transform 180ms ease;
 }
 
-.nav-dropdown-shell[open] .nav-chevron {
+.nav-dropdown-shell[open] .nav-chevron,
+.nav-dropdown-shell:hover .nav-chevron,
+.nav-dropdown-shell:focus-within .nav-chevron {
   transform: rotate(180deg);
 }
 
@@ -185,7 +187,7 @@ a {
   border: 1px solid rgba(6, 38, 56, 0.16);
   box-shadow: 0 22px 60px rgba(6, 38, 56, 0.16);
   color: var(--oak-navy);
-  display: grid;
+  display: none;
   gap: 2px;
   left: -18px;
   min-width: 230px;
@@ -194,6 +196,12 @@ a {
   text-transform: none;
   top: calc(100% + 22px);
   z-index: 60;
+}
+
+.nav-dropdown-shell[open] > .nav-dropdown-panel,
+.nav-dropdown-shell:hover > .nav-dropdown-panel,
+.nav-dropdown-shell:focus-within > .nav-dropdown-panel {
+  display: grid;
 }
 
 .nav-dropdown-panel::before {
