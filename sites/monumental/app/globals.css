@@ -36,6 +36,10 @@ a {
   overflow: hidden;
 }
 
+.monument p {
+  text-wrap: pretty;
+}
+
 .site-header {
   align-items: center;
   background: var(--oak-eggshell);

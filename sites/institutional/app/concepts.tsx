@@ -208,7 +208,7 @@ export function ConceptOne() {
           <article>
             <span>01</span>
             <h3>Clarity</h3>
-            <p>Direct thinking. Straight answers. A clear path forward.</p>
+            <p>Direct thinking. Straight answers. A&nbsp;clear path forward.</p>
           </article>
           <article>
             <span>02</span>

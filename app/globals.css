@@ -127,6 +127,10 @@ a {
   overflow: hidden;
 }
 
+.concept p {
+  text-wrap: pretty;
+}
+
 @keyframes conceptIn {
   from {
     opacity: 0;
